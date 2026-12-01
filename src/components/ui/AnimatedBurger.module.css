@@ -1,0 +1,161 @@
+/*
+ * Animação do hambúrguer se montando.
+ * Cada camada usa a variável --d (delay) definida no componente.
+ * Sequência: pão de baixo → carne → queijo (+ derretendo) → tomate → alface → pão de cima → gergelim.
+ * Depois de montado (~2,2s): flutua, a sombra "respira" e sai vapor.
+ */
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Camada caindo e quicando ao pousar */
+.layer {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: drop 0.8s both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-320px);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(0) scale(1.08, 0.84);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  72% {
+    transform: translateY(-14px) scale(0.97, 1.05);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  86% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+/* Queijo escorrendo depois que pousa */
+.drips {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: drip 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes drip {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Gergelim "pipocando" no pão */
+.seed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Sombra no chão: cresce enquanto monta, depois respira junto com a flutuação */
+.shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    shadow-in 2s ease-out both,
+    shadow-idle 3s ease-in-out 2.3s infinite;
+}
+
+@keyframes shadow-in {
+  from {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shadow-idle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+}
+
+/* Hambúrguer inteiro flutuando depois de montado */
+.float {
+  animation: float 3s ease-in-out 2.3s infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Vapor subindo */
+.steam {
+  animation: steam 2.6s ease-in-out infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .drips,
+  .seed,
+  .shadow,
+  .float {
+    animation: none;
+  }
+  .steam {
+    display: none;
+  }
+}

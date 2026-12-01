@@ -1,0 +1,24 @@
+# dependências
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# build
+/build
+
+# env
+.env*
+!.env.example
+
+# misc
+.DS_Store
+npm-debug.log*
+
+# Material de referência (pesado / imagens sem licença para publicar)
+Fotos/
+Videos/
+Burger House landing page built/

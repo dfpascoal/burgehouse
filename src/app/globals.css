@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+/*
+ * Design System — Burger House (v2, escuro)
+ *
+ * Direção: casa de hambúrguer à noite — carvão quente, brasa e mostarda.
+ * Substitui a v1 (laranja sobre off-white) descrita em
+ * "Burger House landing page built/uploads/design_system_burger_house.md".
+ *
+ * Contraste (WCAG AA):
+ *   cream sobre ink-950 ............ 17:1
+ *   ink-300 sobre ink-950 .......... 9.6:1   (texto de apoio)
+ *   ink-400 sobre ink-950 .......... 6.0:1   (texto secundário)
+ *   ink-950 sobre brasa-500 ........ 4.9:1   (botão primário: texto escuro, como na referência)
+ *   ink-950 sobre brasa-400 ........ 6.2:1   (botão primário em hover)
+ *   brasa-500 sobre ink-950 ........ 4.9:1   (destaques de texto)
+ */
+@theme {
+  /* === Carvão (fundos, superfícies, bordas, textos de apoio) === */
+  --color-ink-950: #0c0b0a;
+  --color-ink-900: #131110;
+  --color-ink-850: #1a1715;
+  --color-ink-800: #221e1b;
+  --color-ink-700: #2f2a26;
+  --color-ink-600: #453e38;
+  --color-ink-400: #9a9087;
+  --color-ink-300: #c2b8ad;
+
+  /* === Creme (títulos e texto principal) === */
+  --color-cream: #f4eee6;
+
+  /* === Brasa (ação primária e destaques) === */
+  --color-brasa-400: #f0664a;
+  --color-brasa-500: #e4472b;
+  --color-brasa-600: #c93a20;
+  --color-brasa-700: #a82f19;
+
+  /* === Mostarda (etiquetas, estrelas) === */
+  --color-mostarda: #f2b33d;
+
+  /* === Estados === */
+  --color-success: #6cc07d;
+  --color-error: #ff7a66;
+
+  /* === Tipografia === */
+  --text-giant: clamp(5.5rem, 24vw, 24rem);
+  --text-giant--line-height: 0.8;
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 0.9;
+  --text-title: clamp(2.25rem, 5vw, 3.75rem);
+  --text-title--line-height: 0.95;
+
+  /* === Raios: cantos discretos, nada de "pílula" em tudo === */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fontes carregadas via next/font (ver src/app/layout.tsx) */
+@theme inline {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+}
+
+/* Título condensado e pesado (Archivo com eixo de largura) */
+@utility headline {
+  font-family: var(--font-display);
+  font-stretch: 68%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Etiqueta pequena em caixa alta */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-ink-300 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-cream;
+  }
+
+  ::selection {
+    @apply bg-brasa-600 text-cream;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-mostarda;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Fumaça: deriva lenta e contínua (o scroll aplica outro deslocamento por fora) */
+@keyframes smoke-drift {
+  from {
+    transform: translate3d(-4%, 2%, 0) scale(1.15);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.25);
+  }
+}
+
+@keyframes smoke-drift-reverse {
+  from {
+    transform: translate3d(5%, 0, 0) scale(1.2);
+  }
+  to {
+    transform: translate3d(-5%, -4%, 0) scale(1.3);
+  }
+}
+
+/* Hero: luz de brasa respirando e dica de scroll */
+@keyframes glow-pulse {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+/* Foto "viva" da grelha (LivingPhoto) */
+@keyframes ken-burns {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.11) translate3d(-1.5%, -1.2%, 0);
+  }
+}
+
+@keyframes fire-flicker {
+  0% { opacity: 0.45; transform: scale(1); }
+  13% { opacity: 0.75; transform: scale(1.05, 1.1); }
+  27% { opacity: 0.5; transform: scale(0.98, 1.02); }
+  41% { opacity: 0.85; transform: scale(1.04, 1.12); }
+  58% { opacity: 0.4; transform: scale(1); }
+  72% { opacity: 0.7; transform: scale(1.03, 1.06); }
+  86% { opacity: 0.55; transform: scale(0.99, 1.03); }
+  100% { opacity: 0.45; transform: scale(1); }
+}
+
+@keyframes smoke-rise {
+  from {
+    transform: translate3d(-3%, 6%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(3%, -8%, 0) scale(1.22);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--dx), calc(var(--rise) * -1), 0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
