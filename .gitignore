@@ -19,6 +19,8 @@ next-env.d.ts
 npm-debug.log*
 
 # Material de referência (pesado / imagens sem licença para publicar)
-Fotos/
-Videos/
-Burger House landing page built/
+# A barra no início prende à raiz do projeto. Sem ela, "Videos/" também ignorava
+# public/videos/ (o Windows não diferencia maiúscula de minúscula).
+/Fotos/
+/Videos/
+/Burger House landing page built/
